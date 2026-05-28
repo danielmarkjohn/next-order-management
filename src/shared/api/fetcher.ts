@@ -1,7 +1,7 @@
 import {
-  AxiosError,
   AxiosRequestConfig,
 } from "axios"
+
 import { apiClient } from "./client"
 
 export async function fetcher<T>(
@@ -12,15 +12,13 @@ export async function fetcher<T>(
       await apiClient(config)
 
     return response.data
-  } catch (error) {
-    const err = error as AxiosError
-
+  } catch (error: any) {
     throw {
       message:
-        err.response?.data ||
-        err.message ||
-        "API Error",
-      status: err.response?.status,
+        error?.response?.data ||
+        error.message,
+      status:
+        error?.response?.status,
     }
   }
 }
